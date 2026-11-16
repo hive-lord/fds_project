@@ -1,3 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FDS Student Insights</title><style>
-body{font:16px system-ui,sans-serif;background:#f4f6fa;color:#172438;margin:0}main{max-width:1050px;margin:2rem auto;padding:0 1rem}header{background:#142f4e;color:white;padding:1.5rem}header div{max-width:1050px;margin:auto}h1{margin:0}a{color:#12627b}button,.button{background:#12627b;color:white;border:0;border-radius:5px;padding:.55rem .8rem;cursor:pointer;text-decoration:none;display:inline-block}section{background:white;border-radius:8px;padding:1.2rem;margin:1rem 0;overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:.6rem;border-bottom:1px solid #ddd;text-align:left}input{padding:.4rem;max-width:100%}label{display:block;font-weight:600}img{max-width:100%;height:auto}.inline{display:inline}.errorlist,.error{color:#a11}.success{color:#17632e}.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
-</style></head><body><header><div><h1>Student Insights</h1><p>A fundamentals of data science project</p></div></header><main>{% if messages %}{% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}{% endif %}{% block content %}{% endblock %}</main></body></html>
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Insights{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% url 'index' %}"><span class="brand-mark" aria-hidden="true">S<span>.</span></span><span>Student Insights<small>FUNDAMENTALS OF DATA SCIENCE</small></span></a>
+      <span class="header-label">A student data project</span>
+    </div>
+  </header>
+  <main class="page">
+    {% if messages %}<div aria-live="polite">{% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer"><div>Student Insights <span> / </span> Fundamentals of Data Science</div></footer>
+</body>
+</html>

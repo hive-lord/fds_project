@@ -1,1 +1,8 @@
-{% extends 'dashboard/base.html' %}{% block content %}<section><h2>{% if record %}Edit{% else %}Add{% endif %} record</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Save</button> <a href="{% url 'index' %}">Cancel</a></form></section>{% endblock %}
+{% extends 'dashboard/base.html' %}
+{% block title %}{% if record %}Edit{% else %}Add{% endif %} record · Student Insights{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'index' %}">← Back to overview</a>
+<div class="form-heading"><p class="eyebrow">STUDENT DATA / RECORDS</p><h1>{% if record %}Edit record{% else %}Add a record{% endif %}<span class="accent">.</span></h1><p class="intro">Enter the details below to keep your dataset up to date.</p></div>
+<section class="panel form-panel"><div class="panel-heading"><div><p class="eyebrow">RECORD DETAILS</p><h2>Student information</h2></div></div>
+<form method="post" novalidate>{% csrf_token %}{{ form.non_field_errors }}<div class="form-grid">{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}{{ field.errors }}</div>{% endfor %}</div><p class="form-hint">Student IDs can contain letters, numbers, hyphens and underscores. Scores range from 0 to 100.</p><div class="form-actions"><button class="button button-primary" type="submit">Save record</button><a class="cancel-link" href="{% url 'index' %}">Cancel</a></div></form></section>
+{% endblock %}

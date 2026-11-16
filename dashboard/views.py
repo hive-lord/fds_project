@@ -30,8 +30,11 @@ def index(request):
         stats = {'count': len(df), 'mean': np.mean(scores), 'median': np.median(scores),
                  'by_subject': df.groupby('subject')['score'].mean().round(2).to_dict()}
         fig, ax = plt.subplots(figsize=(7, 3.5))
-        sns.scatterplot(data=df, x='study_hours', y='score', hue='subject', ax=ax)
-        ax.set(xlabel='Study hours per week', ylabel='Score', title='Study time and scores', ylim=(0, 105))
+        sns.scatterplot(data=df, x='study_hours', y='score', hue='subject', ax=ax, palette='Set2', s=75, edgecolor='white', linewidth=0.8)
+        ax.set(xlabel='Study hours per week', ylabel='Score', ylim=(0, 105))
+        ax.grid(axis='y', color='#e8ede8', linewidth=0.8)
+        ax.set_axisbelow(True)
+        sns.despine(ax=ax)
         fig.tight_layout()
         buffer = io.BytesIO()
         fig.savefig(buffer, format='png', dpi=120)
