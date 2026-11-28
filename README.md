@@ -1,11 +1,11 @@
-# Student Insights — Fundamentals of Data Science
+# Student Insights — Foundations of Data Science
 
-A small Django application for storing and exploring student performance records. Add, edit and delete records, import or export JSON, and view a scatter plot and summary statistics. The included sample data is fictional.
+I built this small Django application for my Foundations of Data Science class. It stores and explores student performance records. Add, edit and delete records, import or export JSON, and view a scatter plot and summary statistics. The included sample data is fictional.
 
 ## Setup on a new machine
 
 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git. Restart your terminal if `uv` is not found.
-2. Clone the private repository with an account that has access:
+2. Clone the repository and start the app with these commands.
 
    ```sh
    git clone https://github.com/hive-lord/fds_project.git
